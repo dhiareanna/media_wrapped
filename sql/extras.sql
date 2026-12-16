@@ -40,3 +40,18 @@ BEGIN
     ORDER BY times DESC;
 END
 GO
+DROP TRIGGER IF EXISTS trg_no_future_logs;
+GO
+
+CREATE TRIGGER trg_no_future_logs
+ON logs
+AFTER INSERT, UPDATE
+AS
+BEGIN
+    IF EXISTS (SELECT 1 FROM inserted WHERE date_finished > CAST(GETDATE() AS DATE))
+    BEGIN
+        ROLLBACK TRANSACTION;
+        RAISERROR('Finish date cannot be in the future', 16, 1);
+    END
+END
+GO
