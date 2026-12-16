@@ -1,5 +1,6 @@
 from logs import view_logs, add_item, add_log
 from manage import edit_log, delete_log
+from search import search_item, filter_logs
 from stats import wrapped
 def show_menu():
     print("\n--- Media Tracker ---")
@@ -8,8 +9,10 @@ def show_menu():
     print("3. Log a finish")
     print("4. Edit a log")
     print("5. Delete a log")
-    print("6. Generate Wrapped")
-    print("7. Exit")
+    print("6. Search an item")
+    print("7. Filter logs")
+    print("8. Generate Wrapped")
+    print("9. Exit")
 def main():
     while True:
         show_menu()
@@ -25,8 +28,12 @@ def main():
         elif choice == "5":
             delete_log()
         elif choice == "6":
-            wrapped()
+            search_item()
         elif choice == "7":
+            filter_logs()
+        elif choice == "8":
+            wrapped()
+        elif choice == "9":
             print("Bye")
             break
         else:
