@@ -2,6 +2,10 @@
 
 A personal tracker for movies, shows, books and music I finish. It also generates a year-end "Wrapped" summary with stats like total hours, top genres and longest binge streak.
 
+## Acknowledgements
+
+Built as a learning project with help from Claude (Anthropic) for guidance and code review.
+
 ## Features
 
 - Add items (movie, show, book, music) with creator, year and genres
