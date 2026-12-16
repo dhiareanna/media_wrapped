@@ -1,12 +1,15 @@
 from logs import view_logs, add_item, add_log
+from manage import edit_log, delete_log
 from stats import wrapped
 def show_menu():
     print("\n--- Media Tracker ---")
     print("1. View all logs")
     print("2. Add a new item")
     print("3. Log a finish")
-    print("4. Generate Wrapped")
-    print("5. Exit")
+    print("4. Edit a log")
+    print("5. Delete a log")
+    print("6. Generate Wrapped")
+    print("7. Exit")
 def main():
     while True:
         show_menu()
@@ -18,8 +21,12 @@ def main():
         elif choice == "3":
             add_log()
         elif choice == "4":
-            wrapped()
+            edit_log()
         elif choice == "5":
+            delete_log()
+        elif choice == "6":
+            wrapped()
+        elif choice == "7":
             print("Bye")
             break
         else:
