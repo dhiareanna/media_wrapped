@@ -20,7 +20,7 @@ A personal tracker for movies, shows, books and music I finish. It also generate
   - favorite creator
   - longest binge streak
 - Input validation in Python, with database constraints as a safety net
-- SQL view, index and stored procedures
+- SQL view, index, stored procedures and a trigger
 
 ## Tech stack
 
@@ -40,7 +40,7 @@ Four tables:
 | item_genres | Links items and genres (many-to-many) |
 | logs | Each time I finish an item |
 
-One item can have many logs, and one item can have many genres. Rules are enforced with CHECK, FOREIGN KEY, UNIQUE and NOT NULL constraints.
+One item can have many logs, and one item can have many genres. The design is in 3NF. Rules are enforced with CHECK, FOREIGN KEY, UNIQUE and NOT NULL constraints.
 
 Extra database objects (in `sql/extras.sql`):
 
@@ -50,6 +50,7 @@ Extra database objects (in `sql/extras.sql`):
 | Index | idx_logs_date | Faster searching by finish date |
 | Stored procedure | usp_YearSummary | Total logs and hours for a year |
 | Stored procedure | usp_TopGenres | Top 3 genres for a year |
+| Trigger | trg_no_future_logs | Blocks finish dates in the future |
 
 ## Project structure
 
@@ -67,7 +68,7 @@ media_wrapped/
 │   ├── schema.sql       # creates the tables
 │   ├── seed.sql         # sample data
 │   ├── queries.sql      # stats queries
-│   ├── extras.sql       # view, index, stored procedures
+│   ├── extras.sql       # view, index, stored procedures, trigger
 │   └── test.sql         # checks and constraint tests
 ├── requirements.md
 └── README.md
@@ -107,17 +108,27 @@ media_wrapped/
 9. Exit
 ```
 
+## Data safety
+
+Bad data is stopped in two layers:
+
+1. **Python** checks input first and shows a clear message (empty title, wrong date format, rating outside 1-10, future date, duplicate item).
+2. **SQL Server** is the safety net: CHECK constraints for type and rating, foreign keys for valid item ids, UNIQUE genre names, and a trigger for future dates.
+
+All queries use `?` placeholders, so user input never goes into the SQL string. This prevents SQL injection.
+
 ## What I learned
 
+- Planning a project: requirements first, then design, then code
 - Designing a normalized database (3NF) with a many-to-many relationship
 - Writing JOIN and GROUP BY queries, and the "gaps and islands" trick for streaks
-- Creating a view, an index and stored procedures
+- Creating a view, an index, stored procedures and a trigger
 - Connecting Python to SQL Server with pyodbc
-- Using `?` placeholders to prevent SQL injection
 - Validating input in Python while the database constraints act as a safety net
+- Using Git and GitHub from the start of a project
 
-## Future work
+## Limitations
 
-- Block future dates with a database trigger
-- Charts or a Streamlit web page
-- Import history from CSV
+- Terminal app for a single user, with no login
+- Duration is typed in by hand
+- Wrapped shows the busiest month as a number, and there are no charts
